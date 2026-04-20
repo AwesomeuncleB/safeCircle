@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeCircle | AI-Powered Neighbourhood Security</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--sc-bg:#FFFFFF;--sc-surface:#F8FAFC;--sc-navy:#0F172A;--sc-green:#059669;--sc-green-soft:rgba(5,150,105,0.08);--sc-text:#1E293B;--sc-muted:#64748B;--sc-card:#FFFFFF;--sc-border:#E2E8F0;--accent-gradient:linear-gradient(135deg,#10B981 0%,#059669 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sc-bg);color:var(--sc-text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
+.sc-container{max-width:1100px;margin:0 auto;padding:0 20px}
+.navbar{padding:22px 0;position:absolute;top:0;left:0;right:0;z-index:100}
+.navbar .sc-container{display:flex;align-items:center}
+.logo{font-size:1.8rem;font-weight:800;color:var(--sc-navy);letter-spacing:-0.04em}
+.logo span{color:var(--sc-green)}
+.hero{padding:10rem 1rem 5rem;text-align:center;background:radial-gradient(circle at top,#F1F5F9 0%,#FFFFFF 80%)}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem;letter-spacing:-0.04em;color:var(--sc-navy)}
+.hero h1 span{background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.15rem;color:var(--sc-muted);max-width:650px;margin:0 auto 2.5rem}
+.btn-group{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent-gradient);color:white;padding:16px 32px;border-radius:10px;font-weight:600;border:none;cursor:pointer;transition:transform .3s,box-shadow .3s;text-decoration:none;display:inline-block;font-size:1rem}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(5,150,105,0.25)}
+.btn-secondary{background:#FFFFFF;color:var(--sc-navy);padding:16px 32px;border-radius:10px;border:1px solid var(--sc-border);cursor:pointer;transition:background .2s,border-color .2s;font-weight:500;font-size:1rem}
+.btn-secondary:hover{background:var(--sc-surface);border-color:var(--sc-muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sc-border);border-radius:20px;overflow:hidden;border:1px solid var(--sc-border);margin-top:40px;box-shadow:0 15px 35px rgba(0,0,0,0.05)}
+.stat-box{background:#FFFFFF;padding:2.5rem 1rem;text-align:center}
+.stat-box .num{font-size:2.2rem;font-weight:800;color:var(--sc-green);display:block;margin-bottom:5px}
+.stat-box .label{font-size:.85rem;color:var(--sc-muted);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.section{padding:80px 0}
+.section-header{text-align:center;margin-bottom:50px}
+.tag{color:var(--sc-green);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:2px;display:block;margin-bottom:12px}
+.section-title{font-size:2.5rem;margin-bottom:15px;color:var(--sc-navy);letter-spacing:-0.02em}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.card{background:var(--sc-card);border:1px solid var(--sc-border);padding:2.5rem;border-radius:24px;transition:border-color .3s,transform .3s,box-shadow .3s;box-shadow:0 4px 6px rgba(0,0,0,0.02)}
+.card:hover{border-color:var(--sc-green);transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,0.05)}
+.card-icon{font-size:1.4rem;margin-bottom:1.5rem;width:56px;height:56px;background:var(--sc-green-soft);display:flex;align-items:center;justify-content:center;border-radius:14px}
+.card h3{margin-bottom:12px;font-size:1.35rem;color:var(--sc-navy)}
+.card p{color:var(--sc-muted);font-size:.95rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start;padding-top:20px}
+.plan-card{display:flex;flex-direction:column}
+.plan-card.featured{border:2px solid var(--sc-green);box-shadow:0 20px 40px rgba(0,0,0,0.08)}
+.plan-price{font-size:2.2rem;font-weight:800;margin-top:10px;color:var(--sc-navy)}
+.plan-price small{font-size:1rem;color:var(--sc-muted);font-weight:400}
+.plan-features{list-style:none;margin-bottom:30px;flex-grow:1}
+.plan-features li{font-size:.95rem;color:var(--sc-text);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.plan-features li::before{content:"✓";color:var(--sc-green);font-weight:800;flex-shrink:0}
+.footer{padding:80px 0 40px;text-align:center;border-top:1px solid var(--sc-border);background:var(--sc-surface)}
+.footer h2{font-size:2.2rem;margin-bottom:15px;color:var(--sc-navy)}
+.footer p{color:var(--sc-muted);margin-bottom:35px;font-size:1.1rem}
+.footer-bottom{margin-top:60px;padding-top:30px;border-top:1px solid var(--sc-border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--sc-navy);color:#fff;padding:12px 24px;border-radius:10px;font-size:.9rem;font-weight:500;opacity:0;transition:all .35s ease;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:768px){.hero{padding:8rem 1rem 3rem}.stats-grid{grid-template-columns:repeat(3,1fr);margin-top:24px}.section-title{font-size:2rem}.footer-bottom{justify-content:center;flex-direction:column;text-align:center}}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr}.stat-box{padding:1.5rem 1rem}}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<nav class="navbar">
+  <div class="sc-container">
+    <div class="logo">Safe<span>Circle</span></div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="sc-container">
+    <h1>Your neighbourhood,<br><span>intelligently protected</span></h1>
+    <p>SafeCircle merges AI and solar-powered IoT sensors to provide real-time community intelligence—engineered specifically for local infrastructure.</p>
+    <div class="btn-group">
+      <button class="btn-primary" onclick="toast('Demo request sent — we\'ll be in touch shortly.')">Request a Demo ↗</button>
+      <button class="btn-secondary">How it works</button>
+    </div>
+  </div>
+</header>
+
+<div class="sc-container">
+  <div class="stats-grid">
+    <div class="stat-box"><span class="num">24/7</span><span class="label">AI Monitoring</span></div>
+    <div class="stat-box"><span class="num">48HR</span><span class="label">Solar Backup</span></div>
+    <div class="stat-box"><span class="num">&lt;30S</span><span class="label">Alert Response</span></div>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <span class="tag">Security Core</span>
+      <h2 class="section-title">Built for the environment</h2>
+      <p style="color:var(--sc-muted);max-width:600px;margin:0 auto">Designed from scratch for unstable power, low-bandwidth areas, and community trust.</p>
+    </div>
+    <div class="features-grid">
+      <div class="card"><div class="card-icon">📡</div><h3>Solar IoT Network</h3><p>Independent sensor nodes at every entry and exit point. Operates indefinitely without grid power or manual charging.</p></div>
+      <div class="card"><div class="card-icon">🧠</div><h3>Pattern AI</h3><p>The system learns your estate's "normal" behavior and automatically flags unfamiliar vehicles or pedestrian anomalies.</p></div>
+      <div class="card"><div class="card-icon">📲</div><h3>Resident Command</h3><p>A unified app for all residents to receive instant alerts, report incidents, and pre-verify visitors at the gate.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <span class="tag">Pricing</span>
+      <h2 class="section-title">Transparent Estate Plans</h2>
+      <p style="color:var(--sc-muted);max-width:500px;margin:0 auto">One-time hardware installation, followed by simple monthly intelligence fees.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="card plan-card">
+        <div class="plan-header" style="margin-bottom:25px">
+          <span class="tag" style="color:var(--sc-muted)">Starter</span>
+          <div class="plan-price">&#8358;150k <small>/month</small></div>
+        </div>
+        <ul class="plan-features">
+          <li>Up to 2 entry points</li>
+          <li>AI Motion alerts</li>
+          <li>Resident mobile app</li>
+          <li>Standard solar backup</li>
+        </ul>
+        <button class="btn-secondary" style="width:100%">Select Starter</button>
+      </div>
+      <div class="card plan-card featured">
+        <div class="plan-header" style="margin-bottom:25px">
+          <span class="tag">Most Popular</span>
+          <div class="plan-price">&#8358;280k <small>/month</small></div>
+        </div>
+        <ul class="plan-features">
+          <li>Up to 6 entry points</li>
+          <li>Full anomaly detection</li>
+          <li>Manager dashboard</li>
+          <li>Visitor pre-registration</li>
+          <li>Priority tech support</li>
+        </ul>
+        <button class="btn-primary" style="width:100%" onclick="toast('Estate plan application started.')">Apply for Estate Plan</button>
+      </div>
+      <div class="card plan-card">
+        <div class="plan-header" style="margin-bottom:25px">
+          <span class="tag" style="color:var(--sc-muted)">Enterprise</span>
+          <div class="plan-price">Custom</div>
+        </div>
+        <ul class="plan-features">
+          <li>Unlimited entry points</li>
+          <li>Facial recognition logs</li>
+          <li>Guard dispatch integration</li>
+          <li>White-label capabilities</li>
+          <li>Dedicated account manager</li>
+        </ul>
+        <button class="btn-secondary" style="width:100%">Contact Sales</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="sc-container">
+    <h2>Ready to secure your neighbourhood?</h2>
+    <p>Apply for our Q3 2026 installation cycle. Slots are assigned on a first-come basis.</p>
+    <button class="btn-primary" onclick="toast('Registration opening soon — we\'ll notify you.')">Register Interest ↗</button>
+    <div class="footer-bottom">
+      <div class="logo" style="font-size:1.4rem">Safe<span>Circle</span></div>
+      <div style="font-size:.85rem;color:var(--sc-muted);font-weight:500">&#169; 2026 SafeCircle Security</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toast(msg){
+  var el=document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t=setTimeout(function(){el.classList.remove('show')},3000);
+}
+</script>
+</body>
+</html>
